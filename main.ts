@@ -15,6 +15,14 @@ const entry =
 if (entry.length < 1 || entry.length > 140) {
   throw new Error(`entry is ${entry.length} characters, outside the 1-140 gate`);
 }
+
+// Gate: a one-liner must be exactly one line with no stray whitespace.
+// A newline would split the entry and leading/trailing whitespace would
+// be counted by the scorer, so refuse either instead of writing a line
+// that no longer matches the verified 96 characters.
+if (entry !== entry.trim() || entry.includes("\n")) {
+  throw new Error("entry must be a single line with no leading or trailing whitespace");
+}
 console.log(`entry: ${entry.length} characters, ${Buffer.byteLength(entry, "utf8")} bytes`);
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
